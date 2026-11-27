@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { FaUserCircle } from "react-icons/fa";
+import { FaUserCircle, FaPencilAlt, FaCheck } from "react-icons/fa";
 import { IoCloseSharp } from "react-icons/io5";
 import * as client from "../../../account/client";
 
@@ -12,17 +12,36 @@ export default function PeopleDetails({
   onClose: () => void;
 }) {
   const [user, setUser] = useState<any>({});
+  const [name, setName] = useState("");
+  const [editing, setEditing] = useState(false);
+
   const fetchUser = async () => {
     if (!uid) return;
     const user = await client.findUserById(uid);
     setUser(user);
+    setName(`${user.firstName ?? ""} ${user.lastName ?? ""}`.trim());
+    setEditing(false);
   };
   useEffect(() => {
     if (uid) fetchUser();
   }, [uid]);
+
+  const saveUser = async () => {
+    const [firstName, ...rest] = name.trim().split(" ");
+    const updatedUser = { ...user, firstName, lastName: rest.join(" ") };
+    await client.updateUser(updatedUser);
+    setUser(updatedUser);
+    setEditing(false);
+    onClose();
+  };
+  const deleteUser = async (uid: string) => {
+    await client.deleteUser(uid);
+    onClose();
+  };
+
   if (!uid) return null;
   return (
-    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-72 bg-white p-4 shadow-lg">
+    <div className="wd-people-details fixed top-0 end-0 bottom-0 z-20 w-80 bg-white p-4 shadow-lg">
       <button
         type="button"
         onClick={onClose}
@@ -34,17 +53,82 @@ export default function PeopleDetails({
         <FaUserCircle className="me-2 text-4xl text-neutral-500" />
       </div>
       <hr />
-      <div className="wd-name text-lg text-red-700">
-        {user.firstName} {user.lastName}
+      <div className="wd-name mb-2 text-lg text-red-700">
+        {!editing && (
+          <>
+            <FaPencilAlt
+              onClick={() => setEditing(true)}
+              className="float-end mt-1 cursor-pointer"
+            />
+            <span onClick={() => setEditing(true)} className="cursor-pointer">
+              {user.firstName} {user.lastName}
+            </span>
+          </>
+        )}
+        {editing && (
+          <>
+            <FaCheck
+              onClick={saveUser}
+              className="float-end mt-2 cursor-pointer"
+            />
+            <input
+              className="w-3/4 rounded border border-neutral-300 p-1 text-base"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") saveUser();
+              }}
+            />
+          </>
+        )}
       </div>
-      <b>Roles:</b> <span className="wd-roles">{user.role}</span>
-      <br />
+      <b>Email:</b>{" "}
+      <input
+        type="email"
+        className="wd-email mb-2 w-full rounded border border-neutral-300 p-1"
+        value={user.email ?? ""}
+        onChange={(e) => setUser({ ...user, email: e.target.value })}
+      />
+      <b>Roles:</b>{" "}
+      <select
+        className="wd-roles mb-2 w-full rounded border border-neutral-300 p-1"
+        value={user.role ?? ""}
+        onChange={(e) => setUser({ ...user, role: e.target.value })}
+      >
+        <option value="STUDENT">Students</option>
+        <option value="TA">Assistants</option>
+        <option value="FACULTY">Faculty</option>
+        <option value="ADMIN">Administrators</option>
+      </select>
       <b>Login ID:</b> <span className="wd-login-id">{user.loginId}</span>
       <br />
       <b>Section:</b> <span className="wd-section">{user.section}</span>
       <br />
       <b>Total Activity:</b>{" "}
       <span className="wd-total-activity">{user.totalActivity}</span>
+      <div className="mt-4">
+        <button
+          type="button"
+          onClick={() => deleteUser(uid)}
+          className="wd-delete float-end rounded bg-red-600 px-3 py-1 text-sm text-white"
+        >
+          Delete
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="wd-cancel float-end me-2 rounded bg-neutral-200 px-3 py-1 text-sm"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          onClick={saveUser}
+          className="wd-save float-end me-2 rounded bg-blue-600 px-3 py-1 text-sm text-white"
+        >
+          Save
+        </button>
+      </div>
     </div>
   );
 }

@@ -30,12 +30,30 @@ export default function Users() {
       fetchUsers();
     }
   };
+  const createUser = async () => {
+    const user = await client.createUser({
+      firstName: "New",
+      lastName: `User ${users.length + 1}`,
+      username: `newuser${Date.now()}`,
+      password: "password123",
+      email: `email${users.length + 1}@neu.edu`,
+      section: "S101",
+      role: "STUDENT",
+    });
+    setUsers([...users, user]);
+  };
   useEffect(() => {
     fetchUsers();
   }, []);
 
   return (
     <div>
+      <button
+        onClick={createUser}
+        className="wd-add-people float-end rounded bg-red-600 px-3 py-1 text-white"
+      >
+        + Users
+      </button>
       <h3>Users</h3>
       <input
         className="wd-filter-by-name me-2 mb-2 w-1/4 rounded border border-neutral-300 p-1"
