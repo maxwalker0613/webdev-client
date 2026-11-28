@@ -47,7 +47,7 @@ export default function Labs() {
         </li>
         <li>
           <a
-            href="https://webdev-server-yni0.onrender.com"
+            href="https://webdev-server-a6-8yuh.onrender.com"
             id="wd-render-api"
             target="_blank"
             rel="noreferrer"

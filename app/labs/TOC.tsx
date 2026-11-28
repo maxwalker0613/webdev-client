@@ -59,7 +59,7 @@ const LINKS = [
     match: () => false,
   },
   {
-    href: "https://webdev-server-yni0.onrender.com",
+    href: "https://webdev-server-a6-8yuh.onrender.com",
     id: "wd-toc-render-api",
     label: "Render API",
     match: () => false,
