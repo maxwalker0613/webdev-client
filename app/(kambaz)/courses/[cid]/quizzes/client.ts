@@ -67,3 +67,33 @@ export const deleteQuiz = async (quizId: string) => {
   const { data } = await axiosWithCredentials.delete(`${QUIZZES_API}/${quizId}`);
   return data;
 };
+
+export type AttemptAnswer = {
+  questionId: string;
+  answer: unknown;
+  correct: boolean;
+  pointsEarned: number;
+};
+
+export type Attempt = {
+  _id: string;
+  quiz: string;
+  user: string;
+  attemptNumber: number;
+  answers: AttemptAnswer[];
+  score: number;
+  startedAt: string;
+  submittedAt: string;
+};
+
+export type Results = {
+  attempt: Attempt | null;
+  attemptsUsed: number;
+  attemptsAllowed: number;
+  questions: Question[];
+};
+
+export const findResults = async (quizId: string) => {
+  const { data } = await axiosWithCredentials.get(`${QUIZZES_API}/${quizId}/results`);
+  return data as Results;
+};
