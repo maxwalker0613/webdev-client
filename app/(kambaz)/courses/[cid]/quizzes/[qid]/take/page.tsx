@@ -5,7 +5,8 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useAccountContext } from "../../../../../account/AccountContext";
 import * as client from "../../client";
-import { isFaculty } from "../../quizUtils";
+import QuestionInput from "../../QuestionInput";
+import { isFaculty, shuffle } from "../../quizUtils";
 
 type Answers = Record<string, string | boolean>;
 type Phase = "loading" | "code" | "running" | "done" | "blocked";
@@ -16,17 +17,6 @@ const ghost =
   "rounded border border-neutral-300 bg-neutral-100 px-4 py-1.5 text-sm disabled:opacity-50";
 const primary =
   "rounded border border-red-600 bg-red-600 px-4 py-1.5 text-sm text-white disabled:opacity-50";
-const richText =
-  "[&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6";
-
-const shuffle = <T,>(items: T[]) => {
-  const copy = [...items];
-  for (let i = copy.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [copy[i], copy[j]] = [copy[j], copy[i]];
-  }
-  return copy;
-};
 
 const clock = (seconds: number) =>
   `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
@@ -207,9 +197,14 @@ export default function TakeQuiz() {
         <p className="mb-4 text-lg font-semibold">
           Score: {result.score} / {quiz.points}
         </p>
-        <Link href={base} className={`${primary} no-underline`}>
-          Back to quiz
-        </Link>
+        <div className="flex gap-2">
+          <Link href={`${base}/results`} className={`${primary} no-underline`}>
+            View Results
+          </Link>
+          <Link href={base} className={`${ghost} text-neutral-900 no-underline`}>
+            Back to quiz
+          </Link>
+        </div>
       </div>
     );
   }
@@ -242,56 +237,6 @@ export default function TakeQuiz() {
       return;
     }
     submit();
-  };
-
-  const renderQuestion = (question: client.Question, number: number) => {
-    const value = answers[question._id];
-    return (
-      <div key={question._id} className="mb-4 rounded border border-neutral-300">
-        <div className="flex items-center justify-between rounded-t bg-neutral-100 px-3 py-2 text-sm font-semibold">
-          <span>Question {number}</span>
-          <span>{question.points} pts</span>
-        </div>
-        <div className="p-3 text-sm">
-          <div
-            className={`mb-3 ${richText}`}
-            dangerouslySetInnerHTML={{ __html: question.question }}
-          />
-          {question.type === "MULTIPLE_CHOICE" &&
-            question.choices.map((choice) => (
-              <label key={choice._id} className="mb-2 flex items-center gap-2">
-                <input
-                  type="radio"
-                  name={`q-${question._id}`}
-                  checked={value === choice._id}
-                  onChange={() => setAnswer(question._id, choice._id)}
-                />
-                {choice.text}
-              </label>
-            ))}
-          {question.type === "TRUE_FALSE" &&
-            [true, false].map((option) => (
-              <label key={String(option)} className="mb-2 flex items-center gap-2">
-                <input
-                  type="radio"
-                  name={`q-${question._id}`}
-                  checked={value === option}
-                  onChange={() => setAnswer(question._id, option)}
-                />
-                {option ? "True" : "False"}
-              </label>
-            ))}
-          {question.type === "FILL_IN_BLANK" && (
-            <input
-              className={`${input} max-w-sm`}
-              placeholder="Your answer"
-              value={typeof value === "string" ? value : ""}
-              onChange={(e) => setAnswer(question._id, e.target.value)}
-            />
-          )}
-        </div>
-      </div>
-    );
   };
 
   return (
@@ -327,9 +272,15 @@ export default function TakeQuiz() {
           {locked && " (you cannot return to a question after moving on)"}
         </div>
       )}
-      {shown.map((question) =>
-        renderQuestion(question, questions.indexOf(question) + 1),
-      )}
+      {shown.map((question) => (
+        <QuestionInput
+          key={question._id}
+          question={question}
+          number={questions.indexOf(question) + 1}
+          value={answers[question._id]}
+          onChange={(value) => setAnswer(question._id, value)}
+        />
+      ))}
 
       {oneAtATime && (
         <div className="mb-4 flex justify-between">

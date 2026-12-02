@@ -115,3 +115,17 @@ export const submitAttempt = async (
   const { data } = await axiosWithCredentials.post(`${QUIZZES_API}/${quizId}/attempts`, payload);
   return data as Attempt;
 };
+
+export type PreviewResult = {
+  answers: AttemptAnswer[];
+  score: number;
+  questions: Question[];
+};
+
+export const previewQuiz = async (
+  quizId: string,
+  answers: { questionId: string; answer: unknown }[],
+) => {
+  const { data } = await axiosWithCredentials.post(`${QUIZZES_API}/${quizId}/preview`, { answers });
+  return data as PreviewResult;
+};
