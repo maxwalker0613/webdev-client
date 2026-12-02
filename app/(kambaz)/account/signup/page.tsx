@@ -40,6 +40,10 @@ export default function Signup() {
     }
   };
 
+  const onEnter = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") signup();
+  };
+
   return (
     <div id="wd-signup-screen" className="max-w-sm">
       <h1 className="mb-3 text-2xl font-semibold">Sign up</h1>
@@ -57,6 +61,7 @@ export default function Signup() {
         className={`wd-username ${field}`}
         value={username}
         onChange={(e) => setUsername(e.target.value)}
+        onKeyDown={onEnter}
       />
       <input
         placeholder="password"
@@ -65,6 +70,7 @@ export default function Signup() {
         className={`wd-password ${field}`}
         value={password}
         onChange={(e) => setPassword(e.target.value)}
+        onKeyDown={onEnter}
       />
       <input
         placeholder="verify password"
@@ -72,6 +78,7 @@ export default function Signup() {
         className={`wd-password-verify ${field}`}
         value={verifyPassword}
         onChange={(e) => setVerifyPassword(e.target.value)}
+        onKeyDown={onEnter}
       />
       <select
         id="wd-role"

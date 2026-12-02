@@ -126,6 +126,7 @@ function QuestionForm({
   onCancel: () => void;
   onUpdate: () => void;
 }) {
+  const [pts, setPts] = useState(String(draft.points));
   const changeType = (type: Question["type"]) => {
     const patch: Partial<Question> = { type };
     if (type === "MULTIPLE_CHOICE" && draft.choices.length < 2) {
@@ -197,8 +198,11 @@ function QuestionForm({
             type="number"
             min={0}
             className={`${input} w-20`}
-            value={draft.points}
-            onChange={(e) => onPatch({ points: Number(e.target.value) })}
+            value={pts}
+            onChange={(e) => {
+              setPts(e.target.value);
+              onPatch({ points: Number(e.target.value) || 0 });
+            }}
           />
         </label>
       </div>
