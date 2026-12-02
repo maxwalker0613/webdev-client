@@ -29,6 +29,10 @@ export default function Signin() {
     }
   };
 
+  const onEnter = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") signin();
+  };
+
   return (
     <div id="wd-signin-screen" className="max-w-sm">
       <h1 className="mb-3 text-2xl font-semibold">Sign in</h1>
@@ -48,6 +52,7 @@ export default function Signin() {
         onChange={(e) =>
           setCredentials({ ...credentials, username: e.target.value })
         }
+        onKeyDown={onEnter}
       />
       <input
         placeholder="password"
@@ -58,6 +63,7 @@ export default function Signin() {
         onChange={(e) =>
           setCredentials({ ...credentials, password: e.target.value })
         }
+        onKeyDown={onEnter}
       />
       <input
         id="wd-ai-signin-note"
