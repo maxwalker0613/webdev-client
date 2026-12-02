@@ -97,3 +97,21 @@ export const findResults = async (quizId: string) => {
   const { data } = await axiosWithCredentials.get(`${QUIZZES_API}/${quizId}/results`);
   return data as Results;
 };
+
+export type StartedQuiz = { attemptNumber: number; questions: Question[] };
+
+export const startQuiz = async (quizId: string, accessCode: string) => {
+  const { data } = await axiosWithCredentials.post(`${QUIZZES_API}/${quizId}/start`, { accessCode });
+  return data as StartedQuiz;
+};
+export const submitAttempt = async (
+  quizId: string,
+  payload: {
+    answers: { questionId: string; answer: unknown }[];
+    accessCode: string;
+    startedAt: string;
+  },
+) => {
+  const { data } = await axiosWithCredentials.post(`${QUIZZES_API}/${quizId}/attempts`, payload);
+  return data as Attempt;
+};
