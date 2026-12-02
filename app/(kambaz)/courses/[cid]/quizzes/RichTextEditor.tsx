@@ -44,19 +44,19 @@ export default function RichTextEditor({
   return (
     <div className="rounded border border-neutral-300 bg-white">
       <div className="flex flex-wrap gap-1 border-b border-neutral-300 p-1">
-        <button type="button" className={`${tool} font-bold ${active.bold ? on : off}`} onClick={() => chain().toggleBold().run()}>
+        <button type="button" className={`${tool} font-bold ${active?.bold ? on : off}`} onClick={() => chain().toggleBold().run()}>
           B
         </button>
-        <button type="button" className={`${tool} italic ${active.italic ? on : off}`} onClick={() => chain().toggleItalic().run()}>
+        <button type="button" className={`${tool} italic ${active?.italic ? on : off}`} onClick={() => chain().toggleItalic().run()}>
           I
         </button>
-        <button type="button" className={`${tool} underline ${active.underline ? on : off}`} onClick={() => chain().toggleUnderline().run()}>
+        <button type="button" className={`${tool} underline ${active?.underline ? on : off}`} onClick={() => chain().toggleUnderline().run()}>
           U
         </button>
-        <button type="button" className={`${tool} ${active.bullets ? on : off}`} onClick={() => chain().toggleBulletList().run()}>
+        <button type="button" className={`${tool} ${active?.bullets ? on : off}`} onClick={() => chain().toggleBulletList().run()}>
           Bullets
         </button>
-        <button type="button" className={`${tool} ${active.numbers ? on : off}`} onClick={() => chain().toggleOrderedList().run()}>
+        <button type="button" className={`${tool} ${active?.numbers ? on : off}`} onClick={() => chain().toggleOrderedList().run()}>
           Numbered
         </button>
         <button type="button" className={`${tool} ${off}`} onClick={() => chain().undo().run()}>
