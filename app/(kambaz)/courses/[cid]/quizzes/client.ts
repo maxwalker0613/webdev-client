@@ -1,0 +1,69 @@
+import axios from "axios";
+
+const axiosWithCredentials = axios.create({ withCredentials: true });
+const HTTP_SERVER = process.env.NEXT_PUBLIC_HTTP_SERVER;
+const COURSES_API = `${HTTP_SERVER}/api/courses`;
+const QUIZZES_API = `${HTTP_SERVER}/api/quizzes`;
+
+export type Choice = { _id: string; text: string };
+
+export type Question = {
+  _id: string;
+  type: "MULTIPLE_CHOICE" | "TRUE_FALSE" | "FILL_IN_BLANK";
+  title: string;
+  points: number;
+  question: string;
+  choices: Choice[];
+  correctChoiceId?: string;
+  correctBoolean?: boolean;
+  possibleAnswers: string[];
+};
+
+export type Quiz = {
+  _id: string;
+  course: string;
+  title: string;
+  description?: string;
+  quizType: string;
+  assignmentGroup: string;
+  shuffleAnswers: boolean;
+  timeLimit: number;
+  multipleAttempts: boolean;
+  howManyAttempts: number;
+  showCorrectAnswers: string;
+  accessCode?: string;
+  hasAccessCode?: boolean;
+  oneQuestionAtATime: boolean;
+  webcamRequired: boolean;
+  lockQuestionsAfterAnswering: boolean;
+  dueDate?: string;
+  availableDate?: string;
+  untilDate?: string;
+  published: boolean;
+  points: number;
+  questions?: Question[];
+  questionCount?: number;
+  lastScore?: number | null;
+  attemptsUsed?: number;
+};
+
+export const findQuizzesForCourse = async (courseId: string) => {
+  const { data } = await axiosWithCredentials.get(`${COURSES_API}/${courseId}/quizzes`);
+  return data as Quiz[];
+};
+export const findQuizById = async (quizId: string) => {
+  const { data } = await axiosWithCredentials.get(`${QUIZZES_API}/${quizId}`);
+  return data as Quiz;
+};
+export const createQuizForCourse = async (courseId: string, quiz: Partial<Quiz> = {}) => {
+  const { data } = await axiosWithCredentials.post(`${COURSES_API}/${courseId}/quizzes`, quiz);
+  return data as Quiz;
+};
+export const updateQuiz = async (quizId: string, updates: Partial<Quiz>) => {
+  const { data } = await axiosWithCredentials.put(`${QUIZZES_API}/${quizId}`, updates);
+  return data as Quiz;
+};
+export const deleteQuiz = async (quizId: string) => {
+  const { data } = await axiosWithCredentials.delete(`${QUIZZES_API}/${quizId}`);
+  return data;
+};

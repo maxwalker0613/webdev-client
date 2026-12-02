@@ -12,6 +12,7 @@ export default function Signup() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [verifyPassword, setVerifyPassword] = useState("");
+  const [role, setRole] = useState<"STUDENT" | "FACULTY">("STUDENT");
   const [errorMessage, setErrorMessage] = useState("");
   const { setCurrentUser } = useAccountContext();
   const router = useRouter();
@@ -25,7 +26,7 @@ export default function Signup() {
         firstName: "",
         lastName: "",
         email: "",
-        role: "STUDENT",
+        role,
         loginId: "",
         section: "",
         lastActivity: "",
@@ -72,6 +73,15 @@ export default function Signup() {
         value={verifyPassword}
         onChange={(e) => setVerifyPassword(e.target.value)}
       />
+      <select
+        id="wd-role"
+        className={`wd-role ${field}`}
+        value={role}
+        onChange={(e) => setRole(e.target.value as "STUDENT" | "FACULTY")}
+      >
+        <option value="STUDENT">Student</option>
+        <option value="FACULTY">Faculty</option>
+      </select>
       <button
         type="button"
         onClick={signup}

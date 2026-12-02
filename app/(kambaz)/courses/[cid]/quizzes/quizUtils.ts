@@ -1,0 +1,36 @@
+import type { Quiz } from "./client";
+
+export type SortKey = "name" | "due" | "available";
+
+export const isFaculty = (user?: { role?: string } | null) =>
+  user?.role === "FACULTY" || user?.role === "ADMIN";
+
+export function formatDate(value?: string) {
+  if (!value) return "";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "";
+  const day = date.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const time = date.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return `${day} at ${time}`;
+}
+
+export function availabilityOf(quiz: Quiz, now = new Date()) {
+  if (quiz.availableDate && now < new Date(quiz.availableDate)) {
+    return `Not available until ${formatDate(quiz.availableDate)}`;
+  }
+  if (quiz.untilDate && now > new Date(quiz.untilDate)) return "Closed";
+  return "Available";
+}
+
+const timeOf = (value?: string) => {
+  const parsed = value ? Date.parse(value) : NaN;
+  return Number.isNaN(parsed) ? Number.MAX_SAFE_INTEGER : parsed;
+};
+
+export function sortQuizzes(quizzes: Quiz[], key: SortKey) {
+  return [...quizzes].sort((a, b) => {
+    if (key === "name") return a.title.localeCompare(b.title);
+    if (key === "due") return timeOf(a.dueDate) - timeOf(b.dueDate);
+    return timeOf(a.availableDate) - timeOf(b.availableDate);
+  });
+}
