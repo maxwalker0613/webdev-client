@@ -7,11 +7,15 @@ import Lesson from "./Lesson";
 import ModulesControls from "./ModulesControls";
 import type { CourseModule } from "../../../store/modulesStore";
 import * as client from "../../client";
+import { useAccountContext } from "../../../account/AccountContext";
+import { isFaculty } from "../../../account/roles";
 
 export default function Modules() {
   const { cid } = useParams();
   const courseId = typeof cid === "string" ? cid : "";
   const [modules, setModules] = useState<CourseModule[]>([]);
+  const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
 
   const fetchModules = useCallback(async () => {
     if (!courseId) return;
@@ -50,7 +54,7 @@ export default function Modules() {
 
   return (
     <div>
-      <ModulesControls onAdd={onCreateModuleForCourse} />
+      {faculty && <ModulesControls onAdd={onCreateModuleForCourse} />}
       <ul id="wd-modules" className="m-0 list-none p-0">
         {modules.map((module) => (
           <Module
@@ -60,6 +64,7 @@ export default function Modules() {
             onChangeName={(name) => onChangeModuleName(module._id, name)}
             onUpdate={onUpdateModule}
             onRemove={() => onRemoveModule(module._id)}
+            canEdit={faculty}
           >
             {module.lessons?.map((lesson) => (
               <Lesson key={lesson._id} title={lesson.name}>

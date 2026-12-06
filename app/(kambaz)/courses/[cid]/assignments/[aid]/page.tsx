@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import * as client from "../client";
+import { useAccountContext } from "../../../../account/AccountContext";
+import { isFaculty } from "../../../../account/roles";
 
 const input =
   "w-full rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm";
@@ -28,6 +30,8 @@ export default function AssignmentEditor() {
   const assignmentId = typeof aid === "string" ? aid : "";
   const isNew = assignmentId === "new";
   const router = useRouter();
+  const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -73,7 +77,11 @@ export default function AssignmentEditor() {
   };
 
   return (
-    <div id="wd-assignments-editor" className="max-w-3xl">
+    <fieldset
+      id="wd-assignments-editor"
+      disabled={!faculty}
+      className="m-0 min-w-0 max-w-3xl border-0 p-0"
+    >
       {loadError && (
         <p className="mb-4 rounded bg-red-100 px-3 py-2 text-red-800">
           {loadError}
@@ -244,6 +252,6 @@ export default function AssignmentEditor() {
           Save
         </button>
       </div>
-    </div>
+    </fieldset>
   );
 }

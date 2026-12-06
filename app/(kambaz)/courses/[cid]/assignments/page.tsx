@@ -6,11 +6,15 @@ import { useParams } from "next/navigation";
 import { FaPlus, FaSearch } from "react-icons/fa";
 import AssignmentItem from "./AssignmentItem";
 import * as client from "./client";
+import { useAccountContext } from "../../../account/AccountContext";
+import { isFaculty } from "../../../account/roles";
 
 export default function Assignments() {
   const { cid } = useParams();
   const courseId = typeof cid === "string" ? cid : "";
   const [assignments, setAssignments] = useState<client.Assignment[]>([]);
+  const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
 
   const fetchAssignments = useCallback(async () => {
     if (!courseId) return;
@@ -41,6 +45,7 @@ export default function Assignments() {
             className="rounded border border-neutral-300 py-1.5 pr-3 pl-9 text-sm"
           />
         </div>
+        {faculty && (
         <div className="flex gap-2">
           <button
             id="wd-add-assignment-group"
@@ -57,6 +62,7 @@ export default function Assignments() {
             <FaPlus /> Assignment
           </Link>
         </div>
+        )}
       </div>
 
       <h3
@@ -80,6 +86,7 @@ export default function Assignments() {
             title={assignment.title}
             details={`Multiple Modules | Not available until ${assignment.available} | Due ${assignment.due} | ${assignment.points} pts`}
             onDelete={() => onDeleteAssignment(assignment._id)}
+            canEdit={faculty}
           />
         ))}
       </ul>

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import CourseCard from "./CourseCard";
 import { emptyCourse, type Course } from "../store/coursesStore";
 import { useAccountContext } from "../account/AccountContext";
+import { isFaculty } from "../account/roles";
 import * as client from "../courses/client";
 
 const inputClass =
@@ -15,6 +16,7 @@ export default function Dashboard() {
   const [showAll, setShowAll] = useState(false);
   const [course, setCourse] = useState<Course>(emptyCourse);
   const { currentUser } = useAccountContext();
+  const faculty = isFaculty(currentUser);
 
   const fetchCourses = useCallback(async () => {
     try {
@@ -67,6 +69,8 @@ export default function Dashboard() {
   return (
     <div id="wd-dashboard">
       <h1 id="wd-dashboard-title">Dashboard</h1> <hr />
+      {faculty && (
+        <>
       <h5 className="flex flex-wrap items-center gap-2">
         New Course
         <button
@@ -116,10 +120,13 @@ export default function Dashboard() {
         id="wd-course-description"
       />
       <hr />
+        </>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h2 id="wd-dashboard-published">
           Published Courses ({visibleCourses.length})
         </h2>
+        {!faculty && (
         <button
           type="button"
           id="wd-enrollments-toggle"
@@ -128,6 +135,7 @@ export default function Dashboard() {
         >
           {showAll ? "My Courses" : "Enrollments"}
         </button>
+        )}
       </div>{" "}
       <hr />
       <div id="wd-dashboard-courses" className="flex flex-wrap gap-8">
@@ -137,6 +145,7 @@ export default function Dashboard() {
             course={c}
             onEdit={() => setCourse(c)}
             onDelete={() => onDeleteCourse(c._id)}
+            canEdit={faculty}
             enrollment={
               showAll && currentUser
                 ? enrolledIds.has(c._id)

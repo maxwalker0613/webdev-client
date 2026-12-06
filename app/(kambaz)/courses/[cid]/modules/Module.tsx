@@ -10,6 +10,7 @@ export default function Module({
   onChangeName,
   onUpdate,
   onRemove,
+  canEdit,
   children,
 }: {
   module: CourseModule;
@@ -17,6 +18,7 @@ export default function Module({
   onChangeName: (name: string) => void;
   onUpdate: (module: CourseModule) => void;
   onRemove: () => void;
+  canEdit: boolean;
   children?: ReactNode;
 }) {
   return (
@@ -36,7 +38,9 @@ export default function Module({
         ) : (
           <span>{module.name}</span>
         )}
-        <ModuleControlButtons onEdit={onEdit} onRemove={onRemove} />
+        {canEdit && (
+          <ModuleControlButtons onEdit={onEdit} onRemove={onRemove} />
+        )}
       </div>
       <ul className="wd-lessons m-0 list-none p-0">{children}</ul>
     </li>

@@ -9,11 +9,13 @@ export default function CourseCard({
   onEdit,
   onDelete,
   enrollment,
+  canEdit,
 }: {
   course: Course;
   onEdit: () => void;
   onDelete: () => void;
   enrollment?: { label: "Enroll" | "Unenroll"; onClick: () => void };
+  canEdit: boolean;
 }) {
   return (
     <div className="wd-dashboard-course w-[300px] max-w-full overflow-hidden rounded border border-neutral-300 bg-white">
@@ -41,6 +43,8 @@ export default function CourseCard({
           >
             Go
           </button>
+          {canEdit && (
+            <>
           <button
             type="button"
             id="wd-edit-course-click"
@@ -63,6 +67,8 @@ export default function CourseCard({
           >
             Delete
           </button>
+            </>
+          )}
           {enrollment && (
             <button
               type="button"
