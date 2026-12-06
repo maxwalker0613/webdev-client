@@ -44,3 +44,4 @@ Student
 * The free Render service sleeps when idle, so the first request can take a while.
 * This project shares one Atlas cluster with Assignment 6.
 * Copying a quiz to another course is not implemented.
+* Deleting a course does not delete its quizzes and attempts.
