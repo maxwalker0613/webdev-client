@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kambaz Quizzes (client)
 
-## Getting Started
+Final project for CS 5610 Web Development, Fall 2026. Author: Yuxin Li, Section 09 (individual project).
 
-First, run the development server:
+* Landing page: https://webdev-client-git-project-max02181420-8750s-projects.vercel.app/project
+* API: https://webdev-server-project-7yvu.onrender.com
+* Server repository: https://github.com/maxwalker0613/webdev-server/tree/project
+* Design and user guide: docs/design-and-user-guide.md
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js 16 (App Router), React 19, Tailwind CSS 4, Zustand, axios, Tiptap.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* Sign up as Faculty or Student, sign in, profile.
+* Dashboard and enrollment per user.
+* Quizzes list with publish toggle, context menu (Edit, Delete, Publish, Sort), availability, due date, points, question count, and the student's last score.
+* Quiz Details and Details Editor with a rich text description.
+* Questions Editor with multiple choice, true/false, and fill in the blank questions.
+* Faculty preview, and student quiz taking with access code, time limit, attempts, one question at a time, and a results page for the last attempt.
 
-## Learn More
+## Run locally
 
-To learn more about Next.js, take a look at the following resources:
+1. npm install
+2. Create .env.local with NEXT_PUBLIC_HTTP_SERVER=http://localhost:4000
+3. npm run dev
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Test accounts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+* Faculty: nick_fury / fury123
+* Student: iron_man / stark123
